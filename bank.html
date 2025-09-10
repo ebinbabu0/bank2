@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bank Page</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-blue-200 min-h-screen flex items-center justify-center">
+
+  <div class="bg-blue-100 shadow-lg rounded-lg p-8 w-full max-w-2xl">
+    <h1 class="text-2xl font-bold text-center mb-6">Bank Transactions</h1>
+
+    <div class="space-y-6">
+      <!-- Deposit Section -->
+      <div class="bg-blue-100 p-5 rounded-lg shadow">
+        <h2 class="font-bold text-lg mb-3 text-center">Deposit</h2>
+        <input type="number" id="depAmount" class="w-full border p-2 mb-2 rounded-lg focus:ring-2 focus:ring-blue-400" placeholder="Enter amount">
+        <input type="password" id="depPass" class="w-full border p-2 mb-2 rounded-lg focus:ring-2 focus:ring-blue-400" placeholder="Password">
+        <button onclick="deposit()" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-2 rounded-lg transition">Deposit</button>
+      </div>
+
+      <!-- Withdraw Section -->
+      <div class="bg-blue-100 p-5 rounded-lg shadow">
+        <h2 class="font-bold text-lg mb-3 text-center">Withdraw</h2>
+        <input type="number" id="wAmount" class="w-full border p-2 mb-2 rounded-lg focus:ring-2 focus:ring-blue-400" placeholder="Enter amount">
+        <input type="password" id="wPass" class="w-full border p-2 mb-2 rounded-lg focus:ring-2 focus:ring-blue-400" placeholder="Password">
+        <button onclick="withdraw()" class="w-full bg-red-600 hover:bg-balck text-white font-bold py-2 rounded-lg transition">Withdraw</button>
+      </div>
+
+      <!-- Transaction History -->
+      <div class="bg-blue-100 p-5 rounded-lg shadow">
+        <h2 class="font-semibold text-lg mb-3 text-center">Transaction History</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full border border-gray-200 text-sm text-left rounded-lg">
+            <thead class="bg-gray-200">
+              <tr>
+                <th class="border px-4 py-2">Date</th>
+                <th class="border px-4 py-2">Type</th>
+                <th class="border px-4 py-2">Amount</th>
+              </tr>
+            </thead>
+            <tbody id="transactionTable" class="divide-y"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+function addTransaction(type, amount) {
+  const tableBody = document.getElementById("transactionTable");
+  const row = document.createElement("tr");
+  const date = new Date().toLocaleString();
+
+  row.innerHTML = `
+    <td class="border px-4 py-2">${date}</td>
+    <td class="border px-4 py-2">${type}</td>
+    <td class="border px-4 py-2">${amount}</td>
+  `;
+
+  tableBody.appendChild(row);
+}
+
+function withdraw() {
+  const storedData = JSON.parse(localStorage.getItem("BD"));
+  const enteredPass = document.getElementById("wPass").value;
+  const amount = document.getElementById("wAmount").value;
+
+  if (!storedData || enteredPass !== storedData.Password) {
+    alert("Invalid user");
+  } else {
+    alert("Withdraw successful");
+    addTransaction("Withdraw", amount);
+  }
+}
+
+function deposit() {
+  const storedData = JSON.parse(localStorage.getItem("BD"));
+  const enteredPass = document.getElementById("depPass").value;
+  const amount = document.getElementById("depAmount").value;
+
+  if (!storedData || enteredPass !== storedData.Password) {
+    alert("Invalid user");
+  } else {
+    alert("Deposit successful");
+    addTransaction("Deposit", amount);
+  }
+}
+</script>
+
+</body>
+</html>
